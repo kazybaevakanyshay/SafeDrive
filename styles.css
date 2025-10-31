@@ -1,0 +1,45 @@
+:root{
+  --bg:#fff8ed;
+  --card:#fffaf0;
+  --accent:#ffb100; /* warm orange */
+  --accent-2:#ff7a00;
+  --text:#2b2b2b;
+  --muted:#6b6b6b;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background:var(--bg); color:var(--text)}
+.container{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px}
+.title{font-size:1.25rem;margin:0 0 18px;text-align:center;color:var(--accent-2)}
+.timer-card{background:linear-gradient(180deg, var(--card), #fff);border-radius:16px;padding:28px 24px;box-shadow:0 8px 24px rgba(0,0,0,0.08);width:100%;max-width:420px;text-align:center}
+.timer{font-size:3.25rem;font-weight:700;letter-spacing:0.02em}
+.status{margin-top:8px;color:var(--muted);font-weight:600}
+.controls{display:flex;gap:12px;justify-content:center;margin-top:18px}
+.btn{padding:14px 18px;border-radius:12px;border:none;font-size:1.05rem;font-weight:700;cursor:pointer;min-width:100px}
+.btn:focus{outline:3px solid rgba(255,177,0,0.25)}
+.btn-start{background:linear-gradient(180deg,var(--accent),var(--accent-2));color:white;box-shadow:0 6px 18px rgba(255,122,0,0.18)}
+.btn-stop{background:#e6e6e6;color:var(--text)}
+.btn-reset{background:transparent;border:2px solid var(--accent);color:var(--accent);}
+.meta{margin-top:16px;color:var(--muted);font-size:0.95rem}
+.note{margin-top:6px;font-size:0.85rem}
+.footer{margin-top:18px;color:var(--muted);font-size:0.9rem;text-align:center}
+
+/* Running glow animation */
+.running{animation:glow 1.6s infinite alternate}
+@keyframes glow{from{box-shadow:0 0 8px rgba(255,177,0,0.12)}to{box-shadow:0 0 22px rgba(255,122,0,0.28)}}
+
+/* Timer pulse while running */
+.running .timer{animation:timerPulse 1s linear infinite}
+@keyframes timerPulse{0%{transform:translateY(0);opacity:1}50%{transform:translateY(-3px);opacity:0.95}100%{transform:translateY(0);opacity:1}}
+
+/* Button hover/active micro-interactions */
+.btn:hover{transform:translateY(-4px);box-shadow:0 10px 20px rgba(0,0,0,0.08)}
+.btn:active{transform:translateY(-1px);}
+
+/* Smaller devices: stack controls vertically */
+@media (max-width:380px){
+  .controls{flex-direction:column}
+  .btn{width:100%;min-width:0}
+}
+
+/* Responsive tweaks */
+@media (max-width:420px){.timer{font-size:2.5rem}.btn{padding:12px 14px;min-width:84px}}
